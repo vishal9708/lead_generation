@@ -1,0 +1,16 @@
+{
+  "name": "linkedin-automation",
+  "version": "1.0.0",
+  "description": "LinkedIn Outreach Automation Tool",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "playwright:install": "npx playwright install chromium"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "playwright": "^1.45.1"
+  }
+}

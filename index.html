@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LinkedIn Outreach Automation Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+  <!-- Background decorative elements -->
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+
+  <!-- MAIN WRAPPER -->
+  <div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-logo">
+          <svg viewBox="0 0 24 24" width="24" height="24">
+            <path fill="currentColor"
+              d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93zM6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37z" />
+          </svg>
+        </div>
+        <span>Provaantech</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item active" id="nav-dashboard">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="9"></rect>
+            <rect x="14" y="3" width="7" height="5"></rect>
+            <rect x="14" y="12" width="7" height="9"></rect>
+            <rect x="3" y="16" width="7" height="5"></rect>
+          </svg>
+          Campaigns
+        </a>
+        <a href="#" class="nav-item" id="nav-inbox">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+            <polyline points="22,6 12,13 2,6"></polyline>
+          </svg>
+          Inbox
+          <span class="badge badge-unread hidden" id="unread-count"></span>
+        </a>
+        <a href="#" class="nav-item" id="nav-feed">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="9" y1="9" x2="15" y2="9"></line>
+            <line x1="9" y1="13" x2="15" y2="13"></line>
+            <line x1="9" y1="17" x2="13" y2="17"></line>
+          </svg>
+          Feed Agent
+        </a>
+        <a href="#" class="nav-item" id="nav-analytics">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="20" x2="18" y2="10"></line>
+            <line x1="12" y1="20" x2="12" y2="4"></line>
+            <line x1="6" y1="20" x2="6" y2="14"></line>
+          </svg>
+          Analytics
+        </a>
+        <a href="#" class="nav-item" id="nav-settings">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path
+              d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z">
+            </path>
+          </svg>
+          Settings
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-status-card" id="connection-status-widget">
+          <div class="status-indicator status-disconnected"></div>
+          <div class="status-info">
+            <p class="status-title">LinkedIn Connection</p>
+            <p class="status-desc" id="connection-status-text">Disconnected</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- CONTENT AREA -->
+    <main class="main-content">
+
+      <!-- TOP NAVIGATION BAR -->
+      <header class="content-header">
+        <div class="header-left">
+          <h1 id="page-title">Campaign Setup</h1>
+          <p id="page-subtitle">Configure your targeting criteria and sequence settings.</p>
+        </div>
+        <div class="header-right">
+          <span class="mode-badge badge-simulation" id="server-mode-indicator">Disconnected</span>
+          <button class="btn btn-primary" id="btn-toggle-connection">Connect Account</button>
+        </div>
+      </header>
+
+      <!-- PAGE: CAMPAIGN CONFIGURATION (Screenshot 2) -->
+      <section class="page-view active" id="view-campaign-setup">
+
+        <div class="setup-layout">
+          <!-- CARD OPTIONS FOR ADDING TARGETS -->
+          <div class="section-title-wrapper">
+            <h3>How would you like to add targets?</h3>
+          </div>
+
+          <div class="target-options-grid">
+            <div class="target-card active" id="card-define-criteria">
+              <div class="card-icon">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path
+                    d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z">
+                  </path>
+                  <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                  <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                </svg>
+              </div>
+              <div class="card-content">
+                <h4>Define Criteria</h4>
+                <p>Specify target audience criteria and we'll find matching leads</p>
+              </div>
+              <div class="card-select-badge">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                  <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
+                </svg>
+              </div>
+            </div>
+
+            <div class="target-card" id="card-upload-csv">
+              <div class="card-icon">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="17 8 12 3 7 8"></polyline>
+                  <line x1="12" y1="3" x2="12" y2="15"></line>
+                </svg>
+              </div>
+              <div class="card-content">
+                <h4>Upload CSV</h4>
+                <p>Upload a file with LinkedIn profile URLs</p>
+              </div>
+            </div>
+
+            <div class="target-card" id="card-sales-navigator">
+              <div class="card-icon">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                </svg>
+              </div>
+              <div class="card-content">
+                <h4>Sales Navigator</h4>
+                <p>Paste a Sales Navigator search link to import leads</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- CRITERIA TABS -->
+          <div class="criteria-container">
+            <div class="criteria-tabs">
+              <button class="tab-btn active" data-tab="tab-geography">
+                Geography
+                <span class="tab-indicator-dot"></span>
+              </button>
+              <button class="tab-btn" data-tab="tab-industry">
+                Industry
+                <span class="tab-indicator-dot"></span>
+              </button>
+              <button class="tab-btn" data-tab="tab-people">
+                People
+                <span class="tab-indicator-dot"></span>
+              </button>
+              <button class="tab-btn" data-tab="tab-keywords">
+                Keywords
+                <span class="tab-indicator-dot"></span>
+              </button>
+            </div>
+
+            <div class="criteria-tab-content">
+              <!-- Geography Tab -->
+              <div class="tab-panel active" id="tab-geography">
+                <h4>Where should we find prospects?</h4>
+                <div class="criteria-form-grid">
+                  <div class="form-group">
+                    <label>Select Countries *</label>
+                    <p class="field-desc">Choose the countries where you want to find prospects</p>
+                    <div class="tag-input-container" id="country-tag-container">
+                      <div class="tags-wrapper" id="country-tags">
+                        <span class="tag-badge">United States<span class="remove-tag"
+                            data-val="United States">&times;</span></span>
+                        <span class="tag-badge">United Kingdom<span class="remove-tag"
+                            data-val="United Kingdom">&times;</span></span>
+                      </div>
+                      <input type="text" id="input-country" placeholder="Add another country...">
+                    </div>
+                    <div class="suggestions-list" id="country-suggestions">
+                      <span class="suggestion-tag" data-val="India">+ India</span>
+                      <span class="suggestion-tag" data-val="Canada">+ Canada</span>
+                      <span class="suggestion-tag" data-val="Australia">+ Australia</span>
+                      <span class="suggestion-tag" data-val="Germany">+ Germany</span>
+                      <span class="suggestion-tag" data-val="UAE">+ UAE</span>
+                      <span class="suggestion-tag" data-val="Singapore">+ Singapore</span>
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label>Specific Cities <span class="label-optional">(optional)</span></label>
+                    <p class="field-desc">Narrow down to specific cities if needed</p>
+                    <div class="tag-input-container" id="city-tag-container">
+                      <div class="tags-wrapper" id="city-tags"></div>
+                      <input type="text" id="input-city" placeholder="Type a city and press Enter">
+                    </div>
+                    <div class="suggestions-list" id="city-suggestions">
+                      <span class="suggestion-tag" data-val="New York">+ New York</span>
+                      <span class="suggestion-tag" data-val="San Francisco">+ San Francisco</span>
+                      <span class="suggestion-tag" data-val="Austin">+ Austin</span>
+                      <span class="suggestion-tag" data-val="Chicago">+ Chicago</span>
+                      <span class="suggestion-tag" data-val="Boston">+ Boston</span>
+                      <span class="suggestion-tag" data-val="London">+ London</span>
+                      <span class="suggestion-tag" data-val="Manchester">+ Manchester</span>
+                      <span class="suggestion-tag" data-val="Birmingham">+ Birmingham</span>
+                      <span class="suggestion-tag" data-val="Edinburgh">+ Edinburgh</span>
+                      <span class="suggestion-tag" data-val="Leeds">+ Leeds</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Industry Tab -->
+              <div class="tab-panel" id="tab-industry">
+                <h4>What industries should we target?</h4>
+                <div class="form-group">
+                  <label>Select Industries *</label>
+                  <p class="field-desc">Choose target industries for campaign lead sourcing</p>
+                  <div class="tag-input-container" id="industry-tag-container">
+                    <div class="tags-wrapper" id="industry-tags">
+                      <span class="tag-badge">Software Development<span class="remove-tag"
+                          data-val="Software Development">&times;</span></span>
+                    </div>
+                    <input type="text" id="input-industry" placeholder="Add industry...">
+                  </div>
+                  <div class="suggestions-list" id="industry-suggestions">
+                    <span class="suggestion-tag" data-val="Technology">+ Technology</span>
+                    <span class="suggestion-tag" data-val="Venture Capital">+ Venture Capital</span>
+                    <span class="suggestion-tag" data-val="Financial Services">+ Financial Services</span>
+                    <span class="suggestion-tag" data-val="Healthcare">+ Healthcare</span>
+                    <span class="suggestion-tag" data-val="Internet">+ Internet</span>
+                    <span class="suggestion-tag" data-val="Marketing">+ Marketing</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- People Tab -->
+              <div class="tab-panel" id="tab-people">
+                <h4>What job titles or seniorities are you looking for?</h4>
+                <div class="criteria-form-grid">
+                  <div class="form-group">
+                    <label>Target Job Titles *</label>
+                    <p class="field-desc">E.g., Founder, CEO, CTO, Product Manager</p>
+                    <div class="tag-input-container" id="title-tag-container">
+                      <div class="tags-wrapper" id="title-tags">
+                        <span class="tag-badge">Founder<span class="remove-tag" data-val="Founder">&times;</span></span>
+                        <span class="tag-badge">CEO<span class="remove-tag" data-val="CEO">&times;</span></span>
+                      </div>
+                      <input type="text" id="input-title" placeholder="Add titles...">
+                    </div>
+                    <div class="suggestions-list" id="title-suggestions">
+                      <span class="suggestion-tag" data-val="Founder">+ Founder</span>
+                      <span class="suggestion-tag" data-val="CEO">+ CEO</span>
+                      <span class="suggestion-tag" data-val="CTO">+ CTO</span>
+                      <span class="suggestion-tag" data-val="Vice President">+ VP</span>
+                      <span class="suggestion-tag" data-val="Product Manager">+ Product Manager</span>
+                      <span class="suggestion-tag" data-val="Head of Growth">+ Head of Growth</span>
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label>Seniority Level</label>
+                    <div class="seniority-options">
+                      <label class="checkbox-container">
+                        <input type="checkbox" checked value="Owner">
+                        <span class="checkmark"></span>
+                        Owner / Partner
+                      </label>
+                      <label class="checkbox-container">
+                        <input type="checkbox" checked value="Director">
+                        <span class="checkmark"></span>
+                        Director / VP
+                      </label>
+                      <label class="checkbox-container">
+                        <input type="checkbox" checked value="CXO">
+                        <span class="checkmark"></span>
+                        CXO
+                      </label>
+                      <label class="checkbox-container">
+                        <input type="checkbox" value="Manager">
+                        <span class="checkmark"></span>
+                        Manager
+                      </label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Keywords Tab -->
+              <div class="tab-panel" id="tab-keywords">
+                <h4>Refine search with custom query keywords</h4>
+                <div class="form-group">
+                  <label>Search Keywords</label>
+                  <p class="field-desc">We will inject these terms directly into the LinkedIn search query field.</p>
+                  <input type="text" class="form-control" id="input-keywords"
+                    placeholder="e.g. B2B SaaS, Seed funded, AI, Web3">
+                </div>
+                <div class="form-group">
+                  <label>Message Invite Template</label>
+                  <p class="field-desc">Personalized message to send with connection request (Max 300 chars).</p>
+                  <textarea class="form-control" id="input-message-template" rows="4"
+                    placeholder="Hey {first_name}, I have been following you for a while, lets connect."></textarea>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- WIZARD FOOTER ACTIONS -->
+          <div class="wizard-footer">
+            <button class="btn btn-secondary" id="btn-reset-wizard">Reset Criteria</button>
+            <button class="btn btn-primary" id="btn-launch-campaign">
+              <span>Start Outreach Campaign</span>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </button>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- PAGE: MAIN CAMPAIGN RUNNING & STATS (Screenshot 3 - Dashboard BG) -->
+      <section class="page-view" id="view-dashboard">
+        <div class="campaign-dashboard-layout">
+
+          <!-- Campaign Info Card -->
+          <div class="dashboard-header-card">
+            <div class="campaign-title-row">
+              <h2>Campaign - <span id="lbl-campaign-date">6/11/2026</span></h2>
+              <span class="badge badge-success pulse">Running</span>
+            </div>
+            <div class="campaign-meta-row">
+              <span class="meta-item">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+                <span id="lbl-campaign-region">Asia/Kolkata</span>
+              </span>
+              <span class="meta-item">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                </svg>
+                Connected Profile
+              </span>
+            </div>
+          </div>
+
+          <!-- Stats Grid -->
+          <div class="stats-grid">
+            <div class="stat-card">
+              <p class="stat-label">Connections Sent</p>
+              <h3 class="stat-value" id="stat-connections-sent">397</h3>
+              <p class="stat-desc">In selected period</p>
+            </div>
+            <div class="stat-card">
+              <p class="stat-label">Total Messages</p>
+              <h3 class="stat-value" id="stat-messages-sent">347</h3>
+              <p class="stat-desc">Includes replies</p>
+            </div>
+            <div class="stat-card">
+              <p class="stat-label">Positive Replies</p>
+              <h3 class="stat-value" id="stat-positive-replies">31</h3>
+              <p class="stat-desc">8.9% Conversion rate</p>
+            </div>
+          </div>
+
+          <!-- Main Dashboard Split Content -->
+          <div class="dashboard-split">
+            <!-- Left Side: Queue Tracker & Automation Logs -->
+            <div class="dashboard-panel queue-panel">
+              <div class="panel-header">
+                <div style="display: flex; align-items: center; gap: 8px;">
+                  <h3>Outreach Activity Log</h3>
+                  <div class="pulsing-loader"></div>
+                </div>
+                <button class="btn btn-secondary btn-sm" id="btn-download-csv">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"
+                    style="margin-right: 4px; display: inline-block; vertical-align: middle;">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                  </svg>
+                  <span>Download CSV</span>
+                </button>
+              </div>
+              <div class="prospects-queue" id="prospects-queue-list">
+                <!-- Prospect item skeleton -->
+                <div class="empty-queue-message">
+                  <p>Searching for matches on LinkedIn...</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Side: Analytics Curve & Performance -->
+            <div class="dashboard-panel analytics-panel">
+              <div class="panel-header">
+                <h3>Connection Performance</h3>
+                <span class="subtitle">Sent vs. Accepted Invitations</span>
+              </div>
+              <div class="chart-container">
+                <!-- Mock visual chart with HTML5 Canvas or SVG -->
+                <svg class="visual-chart" viewBox="0 0 400 200">
+                  <defs>
+                    <linearGradient id="chart-glow" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="var(--linkedin-blue)" stop-opacity="0.3" />
+                      <stop offset="100%" stop-color="var(--linkedin-blue)" stop-opacity="0.0" />
+                    </linearGradient>
+                  </defs>
+                  <!-- Horizontal Grid lines -->
+                  <line x1="10" y1="40" x2="390" y2="40" stroke="#1d273a" stroke-dasharray="4,4" />
+                  <line x1="10" y1="80" x2="390" y2="80" stroke="#1d273a" stroke-dasharray="4,4" />
+                  <line x1="10" y1="120" x2="390" y2="120" stroke="#1d273a" stroke-dasharray="4,4" />
+                  <line x1="10" y1="160" x2="390" y2="160" stroke="#1d273a" />
+
+                  <!-- Area path under chart -->
+                  <path d="M 10 160 Q 90 100 180 80 T 360 40 L 360 160 Z" fill="url(#chart-glow)" />
+                  <!-- Main curve line -->
+                  <path d="M 10 160 Q 90 100 180 80 T 360 40" fill="none" stroke="var(--linkedin-blue)"
+                    stroke-width="3" />
+
+                  <!-- Data point dots -->
+                  <circle cx="90" cy="115" r="4" fill="#fff" stroke="var(--linkedin-blue)" stroke-width="2" />
+                  <circle cx="180" cy="80" r="4" fill="#fff" stroke="var(--linkedin-blue)" stroke-width="2" />
+                  <circle cx="270" cy="60" r="4" fill="#fff" stroke="var(--linkedin-blue)" stroke-width="2" />
+                  <circle cx="360" cy="40" r="5" fill="var(--color-success)" stroke="#fff" stroke-width="2" />
+                </svg>
+                <div class="chart-labels">
+                  <span>Mon</span>
+                  <span>Tue</span>
+                  <span>Wed</span>
+                  <span>Thu</span>
+                  <span>Fri</span>
+                  <span>Sat</span>
+                  <span>Sun</span>
+                </div>
+              </div>
+              <div class="performance-details-row">
+                <div class="perf-metric">
+                  <span class="dot accepted"></span>
+                  <span class="label">Accepted (84%)</span>
+                </div>
+                <div class="perf-metric">
+                  <span class="dot pending"></span>
+                  <span class="label">Pending (12%)</span>
+                </div>
+                <div class="perf-metric">
+                  <span class="dot rejected"></span>
+                  <span class="label">Rejected (4%)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- PAGE: INBOX WORKSPACE (Screenshot 3 / Inbox Overlay) -->
+      <section class="page-view" id="view-inbox">
+        <div class="inbox-workspace">
+
+          <!-- Inbox Sidebar: Conversations List -->
+          <div class="inbox-sidebar">
+            <div class="inbox-search">
+              <input type="text" class="form-control" id="search-inbox-input" placeholder="Search messages...">
+            </div>
+
+            <div class="inbox-filters">
+              <button class="filter-tab active" data-filter="All">All</button>
+              <button class="filter-tab" data-filter="Positive">Positive</button>
+              <button class="filter-tab" data-filter="Neutral">Neutral</button>
+            </div>
+
+            <div class="conversations-list" id="convo-list-container">
+              <!-- Conversation cards will be loaded here dynamically -->
+            </div>
+          </div>
+
+          <!-- Inbox Main Thread Details View (Matches Screenshot 3) -->
+          <div class="inbox-chat-area">
+            <div class="chat-placeholder" id="chat-no-selection">
+              <div class="placeholder-icon">
+                <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                </svg>
+              </div>
+              <h3>Select a Conversation</h3>
+              <p>Click on any message in the inbox to view the history and send replies.</p>
+            </div>
+
+            <div class="chat-wrapper hidden" id="chat-active-wrapper">
+              <!-- Header matching screenshot 3 -->
+              <div class="chat-header">
+                <div class="header-left-convo">
+                  <button class="btn-icon" id="btn-close-chat" title="Back">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                      <line x1="19" y1="12" x2="5" y2="12"></line>
+                      <polyline points="12 19 5 12 12 5"></polyline>
+                    </svg>
+                  </button>
+                  <div class="chat-avatar" id="chat-header-avatar">RK</div>
+                  <div class="chat-profile-info">
+                    <h4 class="chat-prospect-name" id="chat-header-name">Raj Kori</h4>
+                    <p class="chat-prospect-title" id="chat-header-title">Founder & CEO - Thats My Job</p>
+                  </div>
+                </div>
+                <div class="header-right-convo">
+                  <span class="badge badge-success" id="chat-header-badge">Positive</span>
+                  <!-- Select to manually label conversations -->
+                  <select class="select-sentiment-tag" id="select-thread-sentiment">
+                    <option value="Positive">Positive</option>
+                    <option value="Neutral">Neutral</option>
+                    <option value="Negative">Negative</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Message History List -->
+              <div class="chat-messages-container" id="chat-msg-history">
+                <!-- Message items will render here dynamically -->
+              </div>
+
+              <!-- Message Input Composer -->
+              <div class="chat-footer-composer">
+                <div class="input-reply-wrapper">
+                  <textarea class="reply-textarea" id="chat-input-reply" rows="1"
+                    placeholder="Type a reply..."></textarea>
+                  <button class="btn btn-send" id="btn-send-reply" title="Send Reply">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                      <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- FEED ENGAGEMENT VIEW -->
+      <section class="page-view" id="view-feed-engagement">
+        <div class="dashboard-grid">
+          
+          <!-- LEFT PANEL: Controls -->
+          <div class="card p-6">
+            <h3 class="text-lg font-semibold mb-4 text-white">Feed Comment Agent</h3>
+            <p class="text-sm text-gray-400 mb-6">
+              Automatically scan updates on your LinkedIn homepage feed, analyze topics (Careers, Launches, AI/Tech), and post positive, context-appropriate comments.
+            </p>
+
+            <div class="form-group mb-4">
+              <label for="sarvam-api-key" class="block text-sm font-medium text-gray-300 mb-2">Sarvam AI API Key (Optional)</label>
+              <input type="password" id="sarvam-api-key" class="form-control" placeholder="Enter Sarvam AI API Key for LLM comments">
+              <p class="field-desc mt-1">If provided, Sarvam AI will score posts and generate highly contextual human-like comments.</p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4 mb-4">
+              <div class="form-group">
+                <label for="feed-batch-limit" class="block text-sm font-medium text-gray-300 mb-2">Batch Size (To Scan)</label>
+                <input type="number" id="feed-batch-limit" class="form-control" value="20" min="1" max="50">
+              </div>
+              <div class="form-group">
+                <label for="feed-limit" class="block text-sm font-medium text-gray-300 mb-2">Engage Limit (To Comment)</label>
+                <input type="number" id="feed-limit" class="form-control" value="5" min="1" max="25">
+              </div>
+            </div>
+
+            <div class="form-group mb-6">
+              <label for="feed-comment-template" class="block text-sm font-medium text-gray-300 mb-2">
+                Custom Comment Template (Optional)
+              </label>
+              <textarea id="feed-comment-template" class="form-control" rows="4" 
+                placeholder="e.g. Great writeup, {first_name}! Thanks for sharing these insights."></textarea>
+              <p class="field-desc mt-1">Leave blank to use the Simulated AI Contextual Comment generator. You can use <code>{author}</code> and <code>{first_name}</code> variables.</p>
+            </div>
+
+            <button class="btn btn-primary w-full" id="btn-run-feed-agent">
+              Run Feed Engagement Agent
+            </button>
+          </div>
+
+          <!-- RIGHT PANEL: Stats & Live Logs -->
+          <div class="card p-6 flex flex-col" style="min-height: 480px;">
+            <div class="flex justify-between items-center mb-6">
+              <h3 class="text-lg font-semibold text-white">Live Activity & Stats</h3>
+              <div style="display: flex; gap: 1rem;">
+                <div class="text-right">
+                  <div class="text-xs text-gray-400">Scanned</div>
+                  <div class="text-xl font-bold text-emerald-400" id="feed-stat-scanned">0</div>
+                </div>
+                <div class="text-right" style="margin-left: 1rem;">
+                  <div class="text-xs text-gray-400">Comments</div>
+                  <div class="text-xl font-bold text-emerald-400" id="feed-stat-comments">0</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Scrollable Console / Engagement Logs -->
+            <div class="feed-log-console flex-grow overflow-y-auto" id="feed-engagement-logs" style="max-height: 380px;">
+              <div class="text-center py-8 text-gray-500" id="feed-log-placeholder">
+                No activity logged yet. Start the agent to see live comments.
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- AUTHENTICATION OVERLAY DIALOG (Screenshot 1 Modal) -->
+  <div class="modal-overlay hidden" id="modal-auth-overlay">
+    <div class="modal-card">
+      <button class="modal-close" id="btn-close-auth">&times;</button>
+
+      <div class="modal-header">
+        <div class="modal-logo">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
+            <path
+              d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93zM6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37z" />
+          </svg>
+        </div>
+        <div class="modal-title-wrapper">
+          <h3>Connect LinkedIn Account</h3>
+          <p>Connect your LinkedIn account to start automating your outreach.</p>
+        </div>
+      </div>
+
+      <div class="modal-body">
+
+        <!-- Standard login inputs -->
+        <div class="form-group">
+          <label for="auth-email">Linkedin Email</label>
+          <input type="email" id="auth-email" class="form-control" placeholder="e.g. alex@company.com">
+        </div>
+
+        <div class="form-group password-group">
+          <label for="auth-password">Linkedin Password</label>
+          <div class="password-input-wrapper">
+            <input type="password" id="auth-password" class="form-control" placeholder="••••••••">
+            <button class="btn-toggle-view" id="btn-toggle-password-visibility">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="auth-region">Account Region</label>
+          <select id="auth-region" class="form-control">
+            <option value="United States">United States</option>
+            <option value="United Kingdom">United Kingdom</option>
+            <option value="India">India</option>
+            <option value="Canada">Canada</option>
+            <option value="Europe">Europe</option>
+          </select>
+          <p class="field-desc">Select the region where your LinkedIn account is primarily used.</p>
+        </div>
+
+        <!-- Secure transmit note -->
+        <div class="modal-info-note">
+          <div class="info-icon">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="16" x2="12" y2="12"></line>
+              <line x1="12" y1="8" x2="12.01" y2="8"></line>
+            </svg>
+          </div>
+          <p>Your credentials are securely transmitted and never stored. We use industry-standard encryption.</p>
+        </div>
+
+        <!-- 2FA Input block (Hidden by default, shown when 2FA triggered) -->
+        <div class="form-group hidden" id="2fa-input-section">
+          <label for="auth-2fa-code" class="text-warning">Two-Factor Authentication Code</label>
+          <p class="field-desc">A verification code has been sent to your email/phone. Enter it below:</p>
+          <input type="text" id="auth-2fa-code" class="form-control" placeholder="Enter 6-digit code">
+        </div>
+
+        <!-- Connection Log Console for loading details -->
+        <div class="connection-console hidden" id="connection-console-log">
+          <div class="console-header">Connection Handshake</div>
+          <div class="console-body" id="connection-console-text">
+            Initializing browser session...
+          </div>
+        </div>
+
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="btn-cancel-auth">Cancel</button>
+        <!-- LinkedIn connection buttons -->
+        <div class="modal-btn-row">
+          <button class="btn btn-primary" id="btn-connect-account">Connect Account</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
